@@ -1,0 +1,412 @@
+/**
+ * ====================================
+ * FEUILLE DE STYLES PRINCIPALE
+ * GSB Project - Gestion des Visiteurs
+ * ====================================
+ * Styles pour :
+ * - Layout et mise en page
+ * - Navigation (menu hamburger, sidebar)
+ * - Accordéons et menus déroulants
+ * - Tables de données
+ * - Responsive design
+ */
+
+/* ========== 1. RESET ET STYLES GÉNÉRAUX ========== */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+/* En-tête du site */
+header {
+    background-color: rgb(165, 245, 255);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    padding-left: 80px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo dans l'en-tête */
+header img {
+    height: clamp(50px, 10vw, 80px);
+    margin-right: 20px;
+}
+
+/* Corps principal de la page */
+body {
+    background-color: rgb(255, 255, 255);
+    font-family: Verdana, sans-serif;
+    font-size: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Pied de page */
+footer {
+    background-color: rgb(165, 245, 255);
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto;
+    border-top: 1px solid #ddd;
+}
+
+/* ========== 2. TYPOGRAPHIE ========== */
+
+h1 {
+    font-size: 200%;
+    color: navy;
+    text-align: left;
+    padding-left: 5px;
+    margin: 0;
+    margin-right: auto;
+}
+
+h2 {
+    font-size: 150%;
+    color: rgb(14, 1, 49);
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 120%;
+    color: #333;
+}
+
+p, ul, li, td {
+    color: black;
+    line-height: 1.6;
+}
+
+/* ========== 3. LIENS ========== */
+
+a {
+    transition: color 0.3s ease;
+}
+
+a:visited {
+    color: rgb(0, 17, 255);
+}
+
+a:hover {
+    color: rgb(4, 163, 255);
+    text-decoration: none;
+}
+
+a:active, a:focus {
+    color: rgb(255, 0, 55);
+}
+
+/* ========== 4. CONTENU PRINCIPAL ========== */
+
+main {
+    flex: 1;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ========== 5. BOUTON HAMBURGER ========== */
+
+/* Bouton pour ouvrir le menu */
+.burger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+.burger-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+}
+
+/* Icône du hamburger (les 3 barres) */
+.burger-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Chaque barre du hamburger */
+.burger-icon span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: black;
+    transition: all 0.4s ease;
+    border-radius: 2px;
+}
+
+/* Animation du bouton hamburger quand il est actif (menu ouvert) */
+.burger-btn.active .burger-icon span:nth-child(1) {
+    transform: rotate(45deg) translate(12px, 12px);
+}
+
+.burger-btn.active .burger-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-btn.active .burger-icon span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+}
+
+/* ========== 6. MENU SIDEBAR ========== */
+
+.menuCSS {
+    position: fixed;
+    top: 0;
+    left: -300px;                   /* Caché par défaut (hors de l'écran) */
+    width: 300px;
+    height: 100vh;                  /* Hauteur = hauteur viewport */
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    transition: left 0.4s ease;
+    padding-top: 0;
+    z-index: 999;
+    overflow-y: auto;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Menu visible (quand .active est ajouté) */
+.menuCSS.active {
+    left: 0;                        /* Affiche le menu */
+}
+
+/* Liste du menu */
+.menuCSS ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    padding-top: 80px;              /* Espace pour le bouton fermer */
+}
+
+/* Éléments de la liste */
+.menuCSS li {
+    padding: 0;
+    margin: 0;
+}
+
+/* Liens du menu */
+.menuCSS li a {
+    display: block;
+    padding: 16px 20px;
+    color: white;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+/* Survol des liens du menu */
+.menuCSS li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left-color: #00d4ff;
+    padding-left: 28px;
+}
+
+/* Lien actif du menu */
+.menuCSS li a:active {
+    background-color: rgba(0, 212, 255, 0.2);
+}
+
+/* ========== 7. BOUTON FERMER LE MENU ========== */
+
+.closedCSS {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 32px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    border-radius: 4px;
+}
+
+/* Survol du bouton fermer */
+.closedCSS:hover {
+    color: #00d4ff;
+    transform: rotate(90deg);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ========== 8. ACCORDÉONS (MENUS DÉROULANTS) ========== */
+
+/* Conteneur d'un accordéon */
+.accordion-item {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Titre de l'accordéon (le bouton pour ouvrir/fermer) */
+.accordion-header {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 15px 20px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+/* Survol du titre de l'accordéon */
+.accordion-header:hover {
+    background-color: #16213e;
+}
+
+/* Titre actif (accordéon ouvert) */
+.accordion-header.active {
+    background-color: #00d4ff;
+    color: #1a1a2e;
+}
+
+/* Contenu de l'accordéon (caché par défaut) */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background-color: #f9f9f9;
+}
+
+/* Contenu visible */
+.accordion-content.show {
+    max-height: 2000px;
+    padding: 20px;
+}
+
+/* Indicateur visuel (flèche) */
+.accordion-header span.icon {
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active span.icon {
+    transform: rotate(180deg);
+}
+
+/* ========== 9. TABLES DE DONNÉES ========== */
+
+table {
+    margin-top: 20px;
+    font-size: 14px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* En-tête de la table */
+table thead {
+    background-color: #f0f0f0;
+}
+
+/* Cellules de la table */
+table th,
+table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+/* En-têtes de colonne */
+table th {
+    font-weight: bold;
+    background-color: #e8e8e8;
+    color: #333;
+}
+
+/* Survol des lignes */
+table tbody tr:hover {
+    background-color: #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+/* Lignes alternées pour meilleure lisibilité */
+table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* ========== 10. MESSAGES ET ÉTATS ========== */
+
+.no-data {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+}
+
+.error-message {
+    background-color: #ffe8e8;
+    color: #c00;
+    padding: 15px;
+    border-left: 4px solid #c00;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.success-message {
+    background-color: #e8ffe8;
+    color: #060;
+    padding: 15px;
+    border-left: 4px solid #060;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* ========== 11. RESPONSIVE DESIGN ========== */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 150%;
+    }
+
+    h2 {
+        font-size: 120%;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    table th, table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
